@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "firebase deploy --only firestore:rules --project foxy-234b2": "foxy-234b2"
+  },
+  "targets": {},
+  "etags": {}
+}

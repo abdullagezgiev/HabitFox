@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Правила для привычек
+    match /habits/{habitId} {
+      allow read, write: if request.auth != null 
+                        && request.auth.uid == resource.data.userId;
+      
+      allow create: if request.auth != null 
+                   && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Можно добавить другие коллекции позже
+    match /{document=**} {
+      allow read, write: if false; // По умолчанию запрещаем всё
+    }
+  }
+}
