@@ -6,14 +6,20 @@ export const habitStyles = StyleSheet.create({
     backgroundColor: Colors.surface,
     margin: 10,
     padding: 16,
-    borderRadius: 16, // Закругленные углы
+    borderRadius: 16, 
     // Мягкие тени для iOS
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+    borderWidth: 2,
+    borderColor: 'transparent',
     // Тень для Android
     elevation: 3,
+  },
+  completedCard: {
+    borderColor: Colors.success,
+    backgroundColor: '#f0fff4',
   },
   habitTitle: {
     color: Colors.text,
@@ -23,8 +29,12 @@ export const habitStyles = StyleSheet.create({
   completeButton: {
     backgroundColor: Colors.primary,
     padding: 10,
-    borderRadius: 10, // Закругленная кнопка
+    borderRadius: 10, 
     marginTop: 10,
+    minWidth: 100,
+  },
+  completedButton: {
+    backgroundColor: Colors.success,
   },
   buttonText: {
     color: 'white',

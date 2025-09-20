@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { Habit } from '../types';
 import { collection, query, where, onSnapshot, updateDoc, doc } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { habitStyles } from '../styles/habits';
+import { Colors } from '../styles/colors';
 
 interface HabitListProps {
   userId: string;
@@ -12,11 +13,17 @@ interface HabitListProps {
   onDeleteHabit: (habitId: string) => Promise<void>;
 }
 
-const HabitList: React.FC<HabitListProps> = ({ userId, 
-  onUpdateHabit, 
-  onDeleteHabit 
- }) => {
+const HabitList: React.FC<HabitListProps> = ({ userId, onUpdateHabit, onDeleteHabit }) => {
   const [habits, setHabits] = useState<Habit[]>([]);
+
+  const handleDelete = async (habitId: string) => {
+    try {
+      await onDeleteHabit(habitId);
+      Alert.alert('Успех', 'Привычка удалена');
+    } catch (error) {
+      Alert.alert('Ошибка', 'Не удалось удалить привычку');
+    }
+  };
 
   useEffect(() => {
     const q = query(collection(db, 'habits'), where('userId', '==', userId));
@@ -49,6 +56,27 @@ const HabitList: React.FC<HabitListProps> = ({ userId,
     return habit.completedDates.includes(today);
   };
 
+  const handleComplete = async (habit: Habit) => {
+    const today = new Date().toISOString().split('T')[0];
+    const isCompleted = isTodayCompleted(habit);
+
+    try {
+      if (isCompleted) {
+        // Убираем отметку о выполнении
+        await onUpdateHabit(habit.id!, {
+          completedDates: habit.completedDates.filter(date => date !== today)
+        });
+      } else {
+        // Добавляем отметку о выполнении
+        await onUpdateHabit(habit.id!, {
+          completedDates: [...habit.completedDates, today]
+        });
+      }
+    } catch (error) {
+      Alert.alert('Ошибка', 'Не удалось обновить привычку');
+    }
+  };
+
   const renderHabit = ({ item }: { item: Habit }) => (
     <TouchableOpacity 
       style={[styles.habitItem, isTodayCompleted(item) && styles.completedHabit]}
@@ -70,9 +98,28 @@ const HabitList: React.FC<HabitListProps> = ({ userId,
           <View style={habitStyles.card}>
             <Text style={habitStyles.habitTitle}>{item.title}</Text>
             <Text>{item.description}</Text>
-            <TouchableOpacity style={habitStyles.completeButton}>
-              <Text style={habitStyles.buttonText}>Выполнено</Text>
-            </TouchableOpacity>
+            
+            <View style={[
+              habitStyles.card,
+              isTodayCompleted(item) && habitStyles.completedCard
+            ]}>
+              {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}> */}
+              <TouchableOpacity style={[
+                habitStyles.completeButton,
+                isTodayCompleted(item) && habitStyles.completedButton
+              ]} 
+              onPress={() => handleComplete(item)}>
+                <Text style={habitStyles.buttonText}>
+                  {isTodayCompleted(item) ? '✓ Выполнено' : 'Выполнено'}                  
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity 
+                style={[habitStyles.completeButton, { backgroundColor: '#ff4444' }]}
+                 onPress={() => handleDelete(item.id!)}>
+                  <Text style={habitStyles.buttonText}>🗑️</Text>
+              </TouchableOpacity>
+            </View>
           </View>  
         )}
       />
@@ -107,6 +154,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     fontStyle: 'italic',
   },
+  buttonText: {}
 });
 
 export default HabitList;

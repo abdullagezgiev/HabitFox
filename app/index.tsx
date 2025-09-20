@@ -41,7 +41,7 @@ export default function App() {
     handleRedirectResult();
   }, []);
 
-  // 2. Следите за изменением состояния аутентификации
+  // 2. Слежка за изменением состояния аутентификации
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
@@ -50,20 +50,6 @@ export default function App() {
 
     return unsubscribe;
   }, []);
-
-  // const handleLogin = async () => {
-  //   try {
-  //     if (Platform.OS === 'web') {
-  //       await signInWithRedirect(auth, googleProvider);
-  //     } else {
-  //       // Для мобильной версии
-  //       Alert.alert('Используйте веб-версию для входа');
-  //     }
-  //   } catch (error) {
-  //     console.error('Error signing in:', error);
-  //     Alert.alert('Ошибка', 'Не удалось войти');
-  //   }
-  // };
 
   const handleLogin = async () => {
     try {
@@ -99,7 +85,7 @@ export default function App() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>🦊 Трекер Привычек</Text>
 
@@ -125,7 +111,7 @@ export default function App() {
       {user && (
         <HabitManager userId={user.uid}/>
       )}  
-    </View>
+    </ScrollView>
   )
 }
 
@@ -133,6 +119,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
+    marginTop: 'auto',
   },
   header: {
     backgroundColor: Colors.primary,
