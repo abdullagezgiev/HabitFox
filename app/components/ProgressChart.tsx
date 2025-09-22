@@ -6,36 +6,47 @@ interface ProgressChartProps {
   habits: Habit[];
 }
 
-const ProgressChart: React.FC<ProgressChartProps> = ({ habits }) => {
-  const completedToday = habits.filter(habit => {
-    const today = new Date().toISOString().split('T')[0];
-    return habit.completedDates.includes(today);
-  }).length;
+const ProgressChart: React.FC<ProgressChartProps> = ({ habits = [] }) => {
+  const today = new Date().toISOString().split('T')[0];
+  const completedToday = habits.filter(habit => 
+    habit.completedDates?.includes(today)
+  ).length;
 
   const completionRate = habits.length > 0 
     ? Math.round((completedToday / habits.length) * 100) 
     : 0;
 
+  // const today = new Date().toISOString().split('T')[0];
+  // const completedToday = habits.filter(habit => 
+  //   habit.completedDates.includes(today)
+  // ).length;
+
+  // const completionRate = habits.length > 0 
+  //   ? Math.round((completedToday / habits.length) * 100) 
+  //   : 0;
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Прогресс за сегодня</Text>
-      <View style={styles.progressContainer}>
-        <View style={styles.progressBar}>
+     <View style={chartStyles.container}>
+      <Text style={chartStyles.title}>Прогресс за сегодня</Text>
+      <View style={chartStyles.progressContainer}>
+        <View style={chartStyles.progressBar}>
           <View 
             style={[
-              styles.progressFill, 
+              chartStyles.progressFill, 
               { width: `${completionRate}%` }
             ]} 
           />
         </View>
-        <Text style={styles.progressText}>{completionRate}%</Text>
+        <Text style={chartStyles.progressText}>{completionRate}%</Text>
       </View>
-      <Text>{completedToday} из {habits.length} привычек выполнено сегодня</Text>
+      <Text style={chartStyles.subtitle}>
+        {completedToday} из {habits.length} привычек выполнено сегодня
+      </Text>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const chartStyles = StyleSheet.create({
   container: {
     padding: 16,
     backgroundColor: '#fff',
@@ -46,6 +57,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 8,
   },
+  subtitle: {},
   progressContainer: {
     flexDirection: 'row',
     alignItems: 'center',

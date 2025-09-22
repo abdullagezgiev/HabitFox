@@ -12,6 +12,7 @@ import * as WebBrowser from 'expo-web-browser';
 import HabitManager from './components/HabitManager';
 import { Colors } from './styles/colors';
 import { habitStyles, formStyles } from './styles/habits';
+import { router } from 'expo-router';
 
 
 WebBrowser.maybeCompleteAuthSession();
@@ -23,16 +24,40 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   // 1. Обработка результата redirect
+  // useEffect(() => {
+  //   const handleRedirectResult = async () => {
+  //     try {
+  //       if (Platform.OS === 'web') {
+  //         const result = await getRedirectResult(auth);
+  //         if (result) {
+  //           console.log('Успешный вход после redirect!', result.user);
+  //           setUser(result.user);
+  //         }
+  //       }
+  //     } catch (error) {
+  //       console.error('Ошибка при обработке redirect:', error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   handleRedirectResult();
+  // }, []);
   useEffect(() => {
+  // Для нативных приложений просто проверяем состояние аутентификации
+    if (Platform.OS !== 'web') {
+      setLoading(false); // Пропускаем redirect обработку
+      return; 
+    }
+
     const handleRedirectResult = async () => {
       try {
         const result = await getRedirectResult(auth);
         if (result) {
-          console.log('Успешный вход после redirect!', result.user);
           setUser(result.user);
         }
       } catch (error) {
-        console.error('Ошибка при обработке redirect:', error);
+        console.error('Ошибка redirect:', error);
       } finally {
         setLoading(false);
       }
@@ -50,6 +75,18 @@ export default function App() {
 
     return unsubscribe;
   }, []);
+
+// const handleLogin = async () => {
+//   try {
+//     console.log('Пытаемся войти анонимно...');
+//     const result = await signInAnonymously(auth);
+//     console.log('Анонимный вход успешен:', result.user.uid);
+//     setUser(result.user);
+//   } catch (error) {
+//     console.error('Полная ошибка анонимного входа:', error);
+//     Alert.alert('Ошибка', `Не удалось войти: ${error.message}`);
+//   }
+// };
 
   const handleLogin = async () => {
     try {
@@ -85,10 +122,11 @@ export default function App() {
   }
 
   return (
-    <ScrollView style={styles.container}>
+     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>🦊 Трекер Привычек</Text>
 
+        
         {user ? (
           // Пользователь вошел  
           <View>
@@ -134,7 +172,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   welcomeText: {
-    color: Colors.text,
+    color: Colors.surface,
     fontSize: 16,
     textAlign: 'center',
     marginTop: 10,
@@ -150,5 +188,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontWeight: '600',
   },
-
+  guestText: {},
+  statsButton: {},
+  statsButtonText: {},
 });
