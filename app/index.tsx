@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Button, StyleSheet, ScrollView, Alert, Platform, TouchableOpacity } from 'react-native';
+import { View, Text, Button, StyleSheet, ScrollView, Alert, Platform, TouchableOpacity, Linking } from 'react-native';
 import { auth, googleProvider } from './services/firebase';
 import { GoogleAuthProvider, signInAnonymously, signInWithCredential, signInWithPopup, signOut, signInWithRedirect, getRedirectResult, onAuthStateChanged, User } from 'firebase/auth';
 import { useAuth } from './hooks/useAuth';
@@ -76,31 +76,45 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-// const handleLogin = async () => {
-//   try {
-//     console.log('Пытаемся войти анонимно...');
-//     const result = await signInAnonymously(auth);
-//     console.log('Анонимный вход успешен:', result.user.uid);
-//     setUser(result.user);
-//   } catch (error) {
-//     console.error('Полная ошибка анонимного входа:', error);
-//     Alert.alert('Ошибка', `Не удалось войти: ${error.message}`);
-//   }
-// };
+  // const handleLogin = async () => {
+  //   try {
+  //     if (Platform.OS === 'web') {
+  //       const result = await signInWithPopup(auth, googleProvider);
+  //       setUser(result.user);
+  //     } else {
+  //       Alert.alert('Используйте веб-версию для входа');
+  //     }
+  //   } catch (error) {
+  //     console.error('Error signing in:', error);
+  //     Alert.alert('Ошибка', 'Не удалось войти');
+  //   }
+  // };
 
-  const handleLogin = async () => {
-    try {
-      if (Platform.OS === 'web') {
-        const result = await signInWithPopup(auth, googleProvider);
-        setUser(result.user);
-      } else {
-        Alert.alert('Используйте веб-версию для входа');
-      }
-    } catch (error) {
-      console.error('Error signing in:', error);
-      Alert.alert('Ошибка', 'Не удалось войти');
+  // app/index.tsx
+const handleLogin = async () => {
+  try {
+    if (Platform.OS === 'web') {
+      // Веб-версия - работает идеально
+      const result = await signInWithPopup(auth, googleProvider);
+      setUser(result.user);
+    } else {
+      // Для iOS - временное решение
+      Alert.alert(
+        'Мобильное приложение', 
+        'Скачайте приложение для полного функционала.\n\nДля тестирования используйте веб-версию:',
+        [
+          {
+            text: 'Открыть веб-версию',
+            onPress: () => Linking.openURL('http://localhost:19006')
+          },
+          { text: 'OK' }
+        ]
+      );
     }
-  };
+  } catch (error) {
+    console.error('Error signing in:', error);
+  }
+};
 
   const handleLogout = async () => {
     try {

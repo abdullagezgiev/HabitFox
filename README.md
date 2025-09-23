@@ -1,50 +1,74 @@
-# Welcome to your Expo app 👋
+# 🍊 HabitFox - Трекер Привычек
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<div align="center">
 
-## Get started
+![HabitFox Screenshot](./assets/screenshots/Снимок%20экрана%202025-09-22%20в%2020.26.01.png)
+![HabitFox Screenshot](./assets/screenshots/Снимок%20экрана%202025-09-22%20в%2020.26.21.png)
 
-1. Install dependencies
+[![React Native](https://img.shields.io/badge/React_Native-0.72-blue.svg)](https://reactnative.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org)
+[![Firebase](https://img.shields.io/badge/Firebase-10.0-orange.svg)](https://firebase.google.com)
 
-   ```bash
-   npm install
-   ```
+*Создавайте полезные привычки с удовольствием!*
 
-2. Start the app
+</div>
 
-   ```bash
-   npx expo start
-   ```
+## 👥 Авторы
+Абдулла Гезгиев - @abdullagezgiev
 
-In the output, you'll find options to open the app in a
+## ✨ Особенности
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- ✅ **Отслеживание привычек** с ежедневными напоминаниями
+- 📊 **Визуальная статистика** прогресса за неделю/месяц
+- 🔐 **Безопасная аутентификация** через Google
+- 📱 **Кроссплатформенность** - iOS, Android, Web
+- 🎨 **Уютный дизайн** с постельно-оранжевой палитрой
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🚀 Быстрый старт
 
-## Get a fresh project
+## 🛠️ Технологический стек
+- Frontend: React Native, TypeScript, Expo
+- Backend: Firebase (Auth, Firestore)
+- Навигация: Expo Router
+- Стили: React Native StyleSheet
+- Иконки: Expo Vector Icons
 
-When you're ready, run:
+
+### Предварительные требования
+- Node.js 16+
+- npm или yarn
+- Expo CLI
+- Firebase account
+
+## 🔧 Настройка Firebase
+- Создайте проект в Firebase Console
+- Включите Authentication → Google Sign-in
+- Создайте Firestore Database
+- Скопируйте конфигурацию в app/services/firebase.ts
+
+typescript
+const firebaseConfig = {
+  apiKey: "your-api-key",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project-id",
+  // ... остальные параметры
+};
+
+### Установка
 
 ```bash
-npm run reset-project
-```
+# Клонируйте репозиторий
+git clone https://github.com/yourusername/habitfox.git
+cd habitfox
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+# Установите зависимости
+npm install
 
-## Learn more
+# Настройте Firebase
+# Скопируйте ваш firebase config в app/services/firebase.ts
 
-To learn more about developing your project with Expo, look at the following resources:
+# Запустите приложение
+npx expo start
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
-## Join the community
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
